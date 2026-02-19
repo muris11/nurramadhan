@@ -12,6 +12,7 @@ const navItems = [
   { name: 'Jadwal Shalat', href: '/jadwal-shalat' },
   { name: 'Imsakiyah', href: '/imsakiyah' },
   { name: 'Al-Quran', href: '/quran' },
+  { name: 'Doa', href: '/doa' },
   { name: 'Cari', href: '/cari' },
 ];
 
