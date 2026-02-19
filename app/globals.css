@@ -1,26 +1,137 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* @plugin "tailwindcss-animate"; */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@theme {
+  /* Colors - NurRamadhan Premium Light Theme */
+  
+  /* Primary: Deep Emerald Green */
+  --color-primary-50: oklch(0.97 0.02 160);
+  --color-primary-100: oklch(0.95 0.04 160);
+  --color-primary-200: oklch(0.92 0.06 160);
+  --color-primary-300: oklch(0.87 0.08 160);
+  --color-primary-400: oklch(0.80 0.10 160);
+  --color-primary-500: oklch(0.70 0.12 160);
+  --color-primary-600: oklch(0.60 0.14 160);
+  --color-primary-700: oklch(0.50 0.14 160);
+  --color-primary-800: oklch(0.40 0.12 160);
+  --color-primary-900: oklch(0.32 0.10 160);
+  --color-primary-950: oklch(0.18 0.10 160);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Accent: Rich Gold */
+  --color-gold-50: oklch(0.99 0.02 85);
+  --color-gold-100: oklch(0.97 0.04 85);
+  --color-gold-200: oklch(0.92 0.08 85);
+  --color-gold-300: oklch(0.87 0.12 85);
+  --color-gold-400: oklch(0.80 0.15 85);
+  --color-gold-500: oklch(0.72 0.16 85);
+  --color-gold-600: oklch(0.62 0.15 85);
+  --color-gold-700: oklch(0.52 0.13 85);
+  --color-gold-800: oklch(0.44 0.11 85);
+  --color-gold-900: oklch(0.38 0.09 85);
+  --color-gold-950: oklch(0.24 0.08 85);
+
+  /* Roses */
+  --color-rose-50: oklch(0.98 0.02 0);
+  --color-rose-600: oklch(0.60 0.18 0);
+
+  /* Backgrounds: Warm Cream / Ivory */
+  --color-cream-50: oklch(0.99 0.005 90); 
+  
+  /* Text / Neutral: Warm Charcoal */
+  --color-neutral-50: oklch(0.98 0.00 0);
+  --color-neutral-100: oklch(0.96 0.00 0);
+  --color-neutral-200: oklch(0.92 0.00 0);
+  --color-neutral-300: oklch(0.87 0.00 0);
+  --color-neutral-400: oklch(0.70 0.01 0);
+  --color-neutral-500: oklch(0.55 0.02 0);
+  --color-neutral-600: oklch(0.45 0.02 0);
+  --color-neutral-700: oklch(0.35 0.02 0);
+  --color-neutral-800: oklch(0.20 0.02 260); 
+  --color-neutral-900: oklch(0.12 0.02 260);
+
+  /* Typography */
+  --font-sans: "Inter", "sans-serif";
+  --font-display: "Outfit", "sans-serif";
+  --font-arabic: "Amiri", "serif";
+
+  /* Animations */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-spin-slow: spin 10s linear infinite;
+  --animate-fade-in-up: fadeInUp 0.8s ease-out forwards;
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+  
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Base Styles */
+@layer base {
+  :root {
+    --background: var(--color-cream-50);
+    --foreground: var(--color-neutral-800);
+  }
+
+  body {
+    background-color: var(--color-cream-50);
+    color: var(--color-neutral-800);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+   ::selection {
+    background-color: var(--color-primary-200);
+    color: var(--color-primary-900);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: var(--color-primary-900);
+  }
+}
+
+/* Utilities */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  }
+  
+  .glass-card-hover {
+    transition: all 300ms;
+  }
+  
+  .glass-card-hover:hover {
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+    transform: translateY(-2px);
+  }
+
+  .text-gradient-gold {
+    background-clip: text;
+    color: transparent;
+    background-image: linear-gradient(to right, var(--color-gold-500), var(--color-gold-700));
+  }
+  
+  .text-gradient-primary {
+    background-clip: text;
+    color: transparent;
+    background-image: linear-gradient(to right, var(--color-primary-600), var(--color-primary-800));
+  }
+}
+
+.font-arabic {
+  line-height: 2.2 !important; 
 }
